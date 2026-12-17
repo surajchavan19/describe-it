@@ -1,0 +1,20 @@
+{
+  "shared_cutoff": 0.25,
+  "criterion": "objpos micro-F1 on 1000 DEV images",
+  "per_model_best": {
+    "cnn_scratch": 0.2,
+    "cnn_pre": 0.25,
+    "hybrid_scratch": 0.25,
+    "hybrid_pre_v2": 0.25,
+    "vit_scratch": 0.2,
+    "vit_pre": 0.3
+  },
+  "dev_f1_at_shared": {
+    "cnn_scratch": 0.41120725175113304,
+    "cnn_pre": 0.5227918468190241,
+    "hybrid_scratch": 0.43119145005937465,
+    "hybrid_pre_v2": 0.4547231270358306,
+    "vit_scratch": 0.32361561005707234,
+    "vit_pre": 0.540861466821886
+  }
+}
