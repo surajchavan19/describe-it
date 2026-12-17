@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Big data files (keep these in Google Drive / Kaggle, never in git)
+splits/images_train.npy
+splits/images_val.npy
+splits/objpos_train.npy
+splits/objpos_val.npy
+*.zip
+
+# Training leftovers (only best.pt is kept per model)
+last.pt
+runs/
