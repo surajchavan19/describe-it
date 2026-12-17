@@ -1,0 +1,7 @@
+{
+  "tag": "hybrid_pre",
+  "params_M": 16.489264,
+  "train_minutes": 34.96977435350418,
+  "best_dev_loss": 1.8944074878692627,
+  "epochs_run": 20
+}

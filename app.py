@@ -3,13 +3,12 @@
 Upload a photo (or take one with the camera) and get an accessibility description
 (summary + objects with left / center / right) from any of the 6 trained models.
 
-Folder layout (see README_app.md):
-    describe-it-app/
-      app.py
-      code/      model.py, train.py, describe_it_infer.py, resnet_encoder.py,
-                 vit_encoder.py, hybrid_encoder.py   (from Drive 3_code/ + hybrid_encoder.py)
-      splits/    vocab.json, categories.json         (from Drive splits/)
-      models/    <model_name>/best.pt                (one folder per model)
+Repo layout it needs:
+    app.py
+    src/       model.py, train.py, describe_it_infer.py, resnet_encoder.py,
+               vit_encoder.py, hybrid_encoder.py
+    splits/    vocab.json, categories.json
+    models/    <model_name>/best.pt   (one folder per model)
 
 Run:  streamlit run app.py
 """
@@ -23,14 +22,14 @@ import streamlit.components.v1 as components
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CODE_DIR = os.path.join(HERE, "code")
+CODE_DIR = os.path.join(HERE, "src")
 SPLITS_DIR = os.path.join(HERE, "splits")
 MODELS_DIR = os.path.join(HERE, "models")
 sys.path.insert(0, CODE_DIR)
 
 from describe_it_infer import Describer  # noqa: E402
 
-# TEST CIDEr from 1_final_results/summary_all6.csv (shown next to each model name)
+# TEST CIDEr from results/summary_all6.csv (shown next to each model name)
 CIDER = {"vit_pre": 0.267, "cnn_pre": 0.248, "hybrid_pre_v2": 0.181, "cnn_scratch": 0.180,
          "hybrid_scratch": 0.173, "vit_scratch": 0.123}
 TEAM_CUTOFF = 0.25          # shared object cutoff chosen on DEV

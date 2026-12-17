@@ -1,0 +1,7 @@
+{
+  "tag": "hybrid_scratch",
+  "params_M": 16.489264,
+  "train_minutes": 60.21532433827718,
+  "best_dev_loss": 1.8662784357070923,
+  "epochs_run": 30
+}
