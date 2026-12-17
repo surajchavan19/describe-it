@@ -1,0 +1,7 @@
+{
+  "tag": "vit_scratch",
+  "params_M": 13.787312,
+  "train_minutes": 53.50335997740428,
+  "best_dev_loss": 1.8946753616333007,
+  "epochs_run": 30
+}
