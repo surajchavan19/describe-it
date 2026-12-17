@@ -1,0 +1,7 @@
+{
+  "tag": "vit_pre",
+  "params_M": 13.787312,
+  "train_minutes": 26.262844030062357,
+  "best_dev_loss": 1.9249676189422606,
+  "epochs_run": 12
+}
