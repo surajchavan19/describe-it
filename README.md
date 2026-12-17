@@ -1,44 +1,50 @@
-# Describe-It Streamlit app
+# Describe-It
 
-Upload or take a photo and get a description (summary + objects with left/center/right)
-from the trained models. Runs on a laptop CPU, a few seconds per model.
+Image descriptions for blind and visually impaired users. Give it a photo and it describes the scene and says where the main objects are (left, center or right).
 
-## 1. Make the folder
+DLCV final project, Columbia Fall 2026, by Omkar Kubal, Suraj Chavan and Gauransh Goel.
 
-```
-describe-it-app/
-  app.py
-  requirements.txt
-  code/
-    model.py  train.py  describe_it_infer.py  resnet_encoder.py  vit_encoder.py   <- Drive describe-it/3_code/
-    hybrid_encoder.py                                                           <- this zip
-  splits/
-    vocab.json  categories.json                                                 <- Drive describe-it/splits/ (only these 2)
-  models/
-    vit_pre/best.pt          <- Drive describe-it/vit_pre/best.pt
-    vit_scratch/best.pt      <- Drive describe-it/vit_scratch/best.pt
-    cnn_pre/best.pt          <- Drive describe-it/cnn_pre/best.pt
-    cnn_scratch/best.pt      <- Drive describe-it/cnn_scratch/best.pt
-    hybrid_pre_v2/best.pt    <- Drive describe-it/hybrid_results/runs/hybrid_pre_v2/best.pt
-    hybrid_scratch/best.pt   <- Drive describe-it/hybrid_results/runs/hybrid_scratch/best.pt
-```
+## Models
 
-You don't need all 6 models: the app shows whatever is in `models/`.
+Three image encoders (CNN, Hybrid CNN + Transformer, ViT) with one shared Transformer decoder. Each is trained from scratch and with an ImageNet-pretrained encoder, giving 6 models. Trained on 31,756 COCO images with Localized Narratives captions.
 
-## 2. Install and run
+| Model | CIDEr | Object F1 |
+|---|---|---|
+| vit_pre | **0.267** | **0.679** |
+| cnn_pre | 0.248 | 0.638 |
+| hybrid_pre_v2 | 0.181 | 0.539 |
+| cnn_scratch | 0.180 | 0.482 |
+| hybrid_scratch | 0.173 | 0.506 |
+| vit_scratch | 0.123 | 0.361 |
+
+TEST set: 4,000 COCO val images. Full results are in `results/summary_all6.csv`.
+
+## Run the app
 
 ```
-cd describe-it-app
+git clone https://github.com/surajchavan19/describe-it.git
+cd describe-it
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-It opens at http://localhost:8501.
+Upload or take a photo, pick the models, and get the descriptions. Works best on everyday photos (people, animals, food, streets, rooms).
 
-The first time vit_pre loads it downloads the timm ViT-Tiny weights (about 22 MB), so internet must be on.
-After that the checkpoint's own weights replace them.
+## Structure
 
-## Notes
-- Object cutoff defaults to 0.25 (the team's DEV-tuned value) and can be changed in the sidebar.
-- "Read aloud" uses the browser's built-in voice.
-- The CIDEr numbers next to the model names are the TEST scores from summary_all6.csv.
+```
+app.py         Streamlit demo
+src/           model, training, prediction, evaluation, encoders
+notebooks/     training and analysis notebooks
+models/        trained models (best.pt per model)
+results/       final scores and predictions
+figures/       charts, example outputs, Grad-CAM, attention maps
+splits/        vocab.json, categories.json (full data is in Google Drive)
+```
+
+## Team
+
+- **Omkar Kubal**: CNN encoder, shared decoder, training and evaluation, Grad-CAM
+- **Suraj Chavan**: Hybrid encoder, Streamlit app
+- **Gauransh Goel**: Data pipeline, ViT encoder, attention maps
